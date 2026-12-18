@@ -104,3 +104,13 @@ func queryString(kv map[string]string) string {
 	}
 	return "?" + q.Encode()
 }
+
+// oneOf reports whether v is one of allowed.
+func oneOf(v string, allowed []string) bool {
+	for _, a := range allowed {
+		if v == a {
+			return true
+		}
+	}
+	return false
+}

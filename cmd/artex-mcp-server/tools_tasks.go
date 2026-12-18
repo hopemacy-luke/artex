@@ -61,15 +61,6 @@ func numericIDValue(raw, label string) (int64, error) {
 	return strconv.ParseInt(s, 10, 64)
 }
 
-func oneOf(v string, allowed []string) bool {
-	for _, a := range allowed {
-		if v == a {
-			return true
-		}
-	}
-	return false
-}
-
 // idOnlyHandler builds a handler that takes one numeric ID argument and calls
 // method on prefix+id+suffix with no body.
 func idOnlyHandler(arg, method, prefix, suffix string) toolHandler {

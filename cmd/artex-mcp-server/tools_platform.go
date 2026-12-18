@@ -64,15 +64,6 @@ func intRange(v int, label string, min, max int) error {
 	return nil
 }
 
-func oneOf(v string, allowed []string) bool {
-	for _, a := range allowed {
-		if v == a {
-			return true
-		}
-	}
-	return false
-}
-
 // assetInput mirrors the per-asset fields POST /api/assets accepts.
 type assetInput struct {
 	Type          string           `json:"type"`
