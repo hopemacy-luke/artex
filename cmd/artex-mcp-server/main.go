@@ -157,8 +157,9 @@ type mcpTool struct {
 }
 
 type mcpServer struct {
-	client *apiClient
-	tools  []mcpTool
+	client   *apiClient
+	tools    []mcpTool
+	handlers map[string]toolHandler
 }
 
 func newMCPServer(client *apiClient) *mcpServer {
@@ -173,8 +174,9 @@ func newMCPServer(client *apiClient) *mcpServer {
 	ro := toolAnnotations{ReadOnlyHint: true, DestructiveHint: false}
 	wr := toolAnnotations{ReadOnlyHint: false, DestructiveHint: false}
 
-	return &mcpServer{
-		client: client,
+	srv := &mcpServer{
+		client:   client,
+		handlers: map[string]toolHandler{},
 		tools: []mcpTool{
 			{
 				Name:        "artex_health",
@@ -250,6 +252,11 @@ func newMCPServer(client *apiClient) *mcpServer {
 			},
 		},
 	}
+	for _, rt := range groupTools {
+		srv.tools = append(srv.tools, rt.Tool)
+		srv.handlers[rt.Tool.Name] = rt.Handler
+	}
+	return srv
 }
 
 func validateNumericID(raw, label string) (string, error) {
@@ -398,6 +405,9 @@ func (s *mcpServer) callTool(ctx context.Context, name string, rawArgs json.RawM
 		}
 		return s.client.do(ctx, http.MethodPost, "/api/exploration/findings/"+id+"/retests", body)
 	default:
+		if h, ok := s.handlers[name]; ok {
+			return h(ctx, s.client, rawArgs)
+		}
 		return "", fmt.Errorf("unknown tool: %s", name)
 	}
 }
