@@ -68,7 +68,7 @@ export const initialSystemSettingsPageState: SystemSettingsPageState = {
     keenable: { set: false, input: "" },
   },
   globalProxy: "",
-  runtime: { pythonInterpreter: "", workers: "3" },
+  runtime: { pythonInterpreter: "", workers: "9" },
   trafficRetention: "0",
   retentionDirty: false,
 };
@@ -110,7 +110,7 @@ function applySettings(state: SystemSettingsPageState, s: Settings): SystemSetti
   return setSlice(
     next,
     "runtime",
-    mergePatch(next.runtime, { pythonInterpreter: s.python_interpreter ?? "", workers: String(s.workers ?? 3) }),
+    mergePatch(next.runtime, { pythonInterpreter: s.python_interpreter ?? "", workers: String(s.workers ?? 9) }),
   );
 }
 

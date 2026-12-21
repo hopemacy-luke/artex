@@ -901,7 +901,7 @@ export default function SystemSettingsPage() {
             <CardDescription>
               {rich(
                 t(
-                  "The number of worker agents running concurrently per task (default 3). Higher values mean more parallel probing and higher consumption. Changes <b>apply to tasks started afterwards</b>; running tasks are unaffected.",
+                  "The number of worker agents running concurrently per task (default 9). Higher values mean more parallel probing and higher consumption. Changes <b>apply to tasks started afterwards</b>; running tasks are unaffected.",
                 ),
               )}
             </CardDescription>
@@ -912,7 +912,7 @@ export default function SystemSettingsPage() {
                 type="number"
                 min={1}
                 className="w-32 font-mono text-sm"
-                placeholder="3"
+                placeholder="9"
                 value={workers}
                 disabled={!loaded || savingWorkers}
                 onChange={(e) => dispatch({ type: "runtimeChanged", patch: { workers: e.target.value } })}
